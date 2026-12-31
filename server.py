@@ -9,6 +9,8 @@ LIVE = os.getenv("PHISHLENS_LIVE", "0") == "1"
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from prepare_model import prepare
+prepare()
 from rank_context import predict
 from page_analysis import inspect_page, incomplete_page
 from page_queue import PageQueue, PageAdmissionError

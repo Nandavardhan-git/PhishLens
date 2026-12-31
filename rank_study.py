@@ -11,9 +11,12 @@ if "--prepare" in sys.argv:
     for j,f in enumerate(folds):
         (root/f"{j}.json").write_text(json.dumps([(r[5],r[1],r[4]) for r in f]))
 archive=root/"top.zip"
-assert sha(archive.read_bytes())=="e0df6c86a2e18884e84ba643716370035bf3944850bd96c64d2933bfe5665f54"
-with zipfile.ZipFile(archive) as z,z.open("top-1m.csv") as f:
-    ranked={fingerprint(line.decode().strip().split(",")[1]) for line in itertools.islice(f,10000)}
+if "--bundled" in sys.argv:
+    ranked=set(json.loads((ARTIFACTS/"rank.json").read_text())["domains"])
+else:
+    assert sha(archive.read_bytes())=="e0df6c86a2e18884e84ba643716370035bf3944850bd96c64d2933bfe5665f54"
+    with zipfile.ZipFile(archive) as z,z.open("top-1m.csv") as f:
+        ranked={fingerprint(line.decode().strip().split(",")[1]) for line in itertools.islice(f,10000)}
 def rows(j):
     data=json.loads((root/f"{j}.json").read_text())
     assert sha("".join(sha(s.encode()) for s,y,source in data).encode())==json.loads((ARTIFACTS/"evaluation.json").read_text())["splitHashes"][j]

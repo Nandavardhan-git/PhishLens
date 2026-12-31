@@ -1,11 +1,40 @@
-# PhishLens
+# PhishLens 2.2 · URL screening and static page evidence
+
+Run **python start.py** with Python 3.12 and open http://127.0.0.1:3000 after startup. The built React app is included. First startup downloads the Python packages. Live access is off by default. This checkout does not update the old hosted app.
+The trained model is compressed in Git. Startup and Docker unpack and verify it automatically. Before standalone tests or study scripts run `python prepare_model.py` once. This preserves the original model and predictor checksums.
+
+
+## Reviewer demo
+
+1. Scan google.com and then amazon.in. Compare the original classifier output with the experimental screening score. The second report still requests review because its original score exceeds 75%.
+2. Try Page scan → Saved HTML → Compare changes → Scan page. Switch between Page preview and HTML outline. Inspect the changed form destinations. The preview uses inert layout blocks. No scripts run.
+3. Use Model Insights to compare the 2.2 experiment with the frozen model. The standalone offline review and historical reports cover the base release. Keep those results separate.
+4. Use History only with non-sensitive inputs. Browser-local history is opt-in. Paths can still contain personal information. The server receives submitted data. No account login, central scan database or cross-device storage is included. Use this build on loopback.
+
+## Evidence and limits
+
+* The frozen model keeps 55 features, predictions, path contributions and its 50% threshold. The strongest positive contribution on Google and Amazon was the character pattern logit. It measures URL spelling, not ownership.
+* Added an offline membership check against a hashed Tranco top 10,000 snapshot (ZIP entry dated 2026-12-30). Source https://tranco-list.eu/top-1m.csv.zip. Cite Le Pochat et al., Tranco, NDSS 2019. A rank cannot establish safety. Check source terms before redistributing. This later ranking can bias a retrospective test. A future prospective evaluation should freeze the rank file before collecting labels.
+* Only a bare HTTPS homepage (including inferred HTTPS and optional www) with no checks, heuristic warning, explicit port, query, fragment, or brand conflict can qualify. A regularized log-odds adjustment fitted to 142 distinct matching calibration-bucket domains shifts the screening score. All 142 were benign. No qualifying phishing example exists in the 60 eligible test rows either. The result is experimental. A compromised popular homepage could be underestimated. A base score of 75% or above still requires at least review. Expected-domain, page and redirect warnings can raise the verdict. Never use this score to auto-approve a link.
+* API fields probability and classification are frozen outputs. screeningScore and screeningLabel are the experiment. level and verdict include guidance. The 20,000 historical held-out rows gave TN/FP/FN/TP 8587/1413/2408/7592 originally and 8595/1405/2408/7592 after adjustment. The test set has previously been examined. This is a regression comparison, not an independent prospective result. Documentation URLs on Python and MDN still trigger false alarms. The historical study, evaluate_external.py baseline and public app should not be described as 2.2 measurements.
+* studies/api-500.json contains hashed identifiers and results for a balanced subset of the same test set, 125 per source and class. 417 correct, 30 false alarms, 53 misses. All 55 values matched direct inference. No phishing page was contacted.
+* studies/paired-22.json covers 50 controlled form changes across ten addresses, five sensitive field variants each. All 50 produced the expected receiver mismatch, change record and high warning. These are synthetic tests. No ownership, live phishing recall or zero-day detection claim follows.
+* studies/snapshot-22.json covers ten benign retrieval attempts, eight saved pages inspected with previews and 32 matching XPath counts using the same parser family. Two skipped responses were 302 and 403. studies/live-22.json records the separate app live-fetch failures due to DNS in the test environment. Guardrails stayed in place.
+* studies/load-22.json reports local URL and saved HTML bursts. The queue changed from 32 to 48 waiting with four workers. 40/40 small snapshots completed on rerun, up from 36. This is a single local run, not production capacity. See load-22-before.json for the earlier run.
+* The UI integration test uses jsdom plus FastAPI. Dialog and download browser methods are simulated. No pixel, mobile device, actual download, Docker, Streamlit, GitHub Actions or hosted release verification is implied.
+
+## Reproduce 2.2
+
+Install requirements-test.txt and scikit-learn==1.8.0. Run python -m unittest -v and python paired_study.py. For UI tests use Node 24, npm ci and npm run build. Start python server.py and run npm run test:ui in another terminal. Keep the default loopback port and live scans disabled. Run python check_api.py after preparing data/3.json. For historical model replication see below. The 2.2 rank study requires the exact data/top.zip checked by rank_study.py, alongside the two original data archives. The daily URL rotates. To replay with the bundled membership table instead, run python rank_study.py --prepare --bundled. This regenerates local dataset files under ignored data/ and the rank artifacts. Never commit the source URL archives. check_snapshots.py separately requests only the fixed benign addresses, and check_pages.py requires PHISHLENS_LIVE=1 and working public DNS.
+
+## Original project documentation
 
 This package includes the website, Python API, trained model, source, tests and offline review. The scanner estimates risk. A low score cannot establish that a website is safe.
 
 ## Run the Docker version
 
 1. Install and start Docker Desktop on Windows or macOS. On Linux use Docker Engine with Compose v2. On Windows use Linux containers.
-2. Extract **PhishLens-Docker.zip**. Open PowerShell or Terminal inside the **PhishLens** folder containing `compose.yaml` and `Dockerfile`.
+2. Extract **PhishLens-2.2.zip**. Open PowerShell or Terminal inside the **PhishLens** folder containing `compose.yaml` and `Dockerfile`.
 3. Run the following commands. The first build downloads the Python image and libraries. No Google account, training run or Node installation is needed.
 
 ```sh
@@ -143,7 +172,7 @@ in RELEASE-NOTES.md. The separately hosted original public site is not updated
 by extracting or running this package.
 
 The local page endpoint now uses four dedicated workers and a bounded waiting
-queue of 32. A request may wait up to 10 seconds for admission, then the existing
+queue of 48. A request may wait up to 10 seconds for admission, then the existing
 16-second parsing/fetch deadline applies. The API returns a per-report
 `verdict` of `Incomplete` for unavailable or partial inspection unless
 high-risk evidence is present. On admission failure the existing URL model

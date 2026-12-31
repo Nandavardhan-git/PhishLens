@@ -195,7 +195,7 @@ function Badge({ level }) {
   return (
     <span className={"badge " + colors[level]}>
       <Icon size={15} />
-      {level === "Review" ? "Review" : level}
+      {level}
     </span>
   );
 }
@@ -935,7 +935,7 @@ function Archive({ records, open, clear, cases }) {
               ),
             ].map((t) => (
               <option key={t} value={t}>
-                {t === "Review" ? "Review" : t}
+                {t}
               </option>
             ))}
           </select>
@@ -1255,7 +1255,7 @@ function Review({ data: d }) {
     <>
       <Heading
         title="Project review"
-        sub="Zero-Day Phishing URL Predictor"
+        sub="PhishLens · Early warnings on unfamiliar domains"
       />
       <a
         className="textbtn"
@@ -1263,7 +1263,7 @@ function Review({ data: d }) {
         download="PhishLens-Review.html"
       >
         <Download size={16} />
-        Download offline review with demo results
+        Download original model review (2.0)
       </a>
       {d.bundle && (
         <a
@@ -1324,7 +1324,9 @@ function Review({ data: d }) {
       <Impact d={d} review />
       <Related />{" "}
       <section className="panel body">
-        <h2>What does HTML inspection add?</h2>
+        <h2>Same address, different page</h2>
+        <p>We tested 50 controlled changes across 10 addresses. Each comparison added an inert form pointing to a different site. In all 50 pairs the URL score stayed fixed, the form destination changed, and the page warning reached High risk.</p>
+        <p>The snapshots were constructed for testing. They make no claim about the actual websites. These checks measure rule behavior, not detection accuracy on real phishing pages.</p>
         <p>
           A familiar-looking link can lead to a page that sends sensitive
           information elsewhere. Page scan examines form destinations, sensitive

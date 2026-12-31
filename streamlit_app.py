@@ -3,6 +3,8 @@
 import streamlit as st
 import json, os
 from context_checks import check_destination, expected_host
+from prepare_model import prepare
+prepare()
 from rank_context import predict, ARTIFACTS
 from page_analysis import inspect_page
 

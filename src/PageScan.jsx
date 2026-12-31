@@ -201,7 +201,7 @@ export function PageExamples({
 }
 export function PageReport({ r }) {
   const p = r.page;
-  const words = (l) => (l === "Review" ? "Review" : l);
+  const words = (l) => l;
   const available = p.status !== "unavailable" && Boolean(p.counts);
   const complete = p.status === "inspected";
   return (

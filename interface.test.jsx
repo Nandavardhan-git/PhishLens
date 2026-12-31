@@ -17,6 +17,7 @@ test('React controls with a running local FastAPI instance',async()=>{
  await s.findByText('Model online',{}, {timeout:7000})
  const click=async name=>u.click(s.getByRole('button',{name,exact:true}))
  const fill=(name,value)=>fireEvent.change(s.getByLabelText(name),{target:{value}})
+ await click('Menu');await click('Menu')
  await click('Dark mode');expect(document.documentElement.classList.contains('dark')).toBeTruthy()
  await click('Light mode')
  await click('Scan URL');s.getByRole('alert')
@@ -34,9 +35,11 @@ test('React controls with a running local FastAPI instance',async()=>{
  await click('Page scan')
  expect(s.getByRole('button',{name:'Live website'}).disabled).toBe(true)
  await click('Saved HTML')
+ await u.click(s.getByLabelText('Compare with earlier HTML')); s.getByLabelText('Earlier HTML'); await u.click(s.getByLabelText('Compare with earlier HTML'))
  for(const label of ['Simple page','Misleading link','Off-site form','Compare changes']){
    await click(label); await click('Scan page')
    await s.findByText('URL + HTML report',{}, {timeout:10000})
+   await click('HTML outline'); await click('Page preview')
    if(label==='Compare changes')expect(document.body.textContent).toContain('Earlier → current')
    await click('Close')
  }
@@ -45,7 +48,9 @@ test('React controls with a running local FastAPI instance',async()=>{
   await s.findByText(heading)
  }
  await nav('History','Scan history')
+ fill('Search URLs','google.com');fill('Search URLs','')
  await u.selectOptions(s.getByLabelText('Filter verdicts'),'Invalid')
+ await u.selectOptions(s.getByLabelText('Filter verdicts'),'Review');await u.selectOptions(s.getByLabelText('Filter verdicts'),'All verdicts')
  await click('Clear');await click('Cancel');await click('Clear');await click('Clear history')
  await s.findByText('No scans yet')
  await nav('Model Insights','Homepage experiment · 2.2')

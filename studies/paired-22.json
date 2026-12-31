@@ -1,0 +1,452 @@
+[
+ {
+  "host": "google.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "google.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "google.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "google.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "google.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.in",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.in",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.in",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.in",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "amazon.in",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "www.flipkart.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "www.flipkart.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "www.flipkart.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "www.flipkart.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "www.flipkart.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "myntra.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "myntra.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "myntra.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "myntra.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "myntra.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Review",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "apple.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "apple.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "apple.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "apple.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "apple.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "walmart.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "walmart.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "walmart.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "walmart.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "walmart.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "github.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "github.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "github.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "github.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "github.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.org",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.org",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.org",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.org",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.org",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.com",
+  "field": "type=\"password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.com",
+  "field": "autocomplete=\"one-time-code\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.com",
+  "field": "autocomplete=\"cc-number\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.com",
+  "field": "autocomplete=\"current-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ },
+ {
+  "host": "example.com",
+  "field": "autocomplete=\"new-password\"",
+  "sameScore": true,
+  "before": "Low risk",
+  "after": "High risk",
+  "changed": true,
+  "receiverMismatch": true
+ }
+]
