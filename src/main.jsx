@@ -602,7 +602,7 @@ function Scanner({
         <div className="copy">
           <div className="eyebrow">
             <span />
-            Zero-day phishing detection
+            PhishLens 2.2 · URL and HTML analysis
           </div>
           <h1>Phishing URL Scanner</h1>
           <p>Check a URL for phishing risk or inspect the page’s HTML.</p>
@@ -633,7 +633,7 @@ function Scanner({
           </div>
           <span className="privacy">
             <LockKeyhole size={14} />
-            {page ? "Static HTML analysis" : "Offline URL analysis"}
+            {page ? "Static HTML analysis" : "URL text only"}
           </span>
         </div>
         <form onSubmit={go}>
@@ -1325,6 +1325,10 @@ function Review({ data: d }) {
       <Related />{" "}
       <section className="panel body">
         <h2>Same address, different page</h2>
+        <div className="actions">
+          <a className="textbtn" target="_blank" rel="noreferrer" href="/api/demo">View server checks</a>
+          <a className="textbtn" target="_blank" rel="noreferrer" href="https://github.com/Nandavardhan-git/PhishLens">GitHub repository</a>
+        </div>
         <p>We tested 50 controlled changes across 10 addresses. Each comparison added an inert form pointing to a different site. In all 50 pairs the URL score stayed fixed, the form destination changed, and the page warning reached High risk.</p>
         <p>The snapshots were constructed for testing. They make no claim about the actual websites. These checks measure rule behavior, not detection accuracy on real phishing pages.</p>
         <p>

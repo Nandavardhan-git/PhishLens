@@ -34,6 +34,13 @@ app = FastAPI(
 )
 
 
+# Some ASGI adapters do not run lifespan events.
+def queue():
+    if not hasattr(app.state, "page_queue"):
+        app.state.page_queue = PageQueue(workers=4, max_waiting=48, wait_timeout=10)
+    return app.state.page_queue
+
+
 class RequestBody(BaseModel):
     expected: str | None = Field(default=None, max_length=255)
     urls: list[str] = Field(min_length=1, max_length=50)
@@ -100,7 +107,7 @@ async def page(body: PageRequest):
     try:
         expected = expected_host(body.expected)
         try:
-            return await app.state.page_queue.run(
+            return await queue().run(
                 inspect_page, body.url, body.html, body.baseline, expected
             )
         except PageAdmissionError as exc:
@@ -117,8 +124,8 @@ async def page(body: PageRequest):
 
 
 @app.get("/api/health")
-def health():
-    return {"status": "ready", "live": LIVE, "appRelease": "2.2", "pageQueue": app.state.page_queue.status()}
+async def health():
+    return {"status": "ready", "live": LIVE, "appRelease": "2.2", "pageQueue": queue().status()}
 
 
 @app.get("/api/evaluation")
@@ -152,7 +159,35 @@ def evaluation():
     }
 
 
-app.mount("/", StaticFiles(directory=ROOT / "dist", html=True), name="site")
+# A fixed, read-only demonstration. No user-supplied URL or HTML is accepted.
+from functools import lru_cache
+import time
+
+@lru_cache(maxsize=1)
+def demo_report(interval):
+    urls = scan(RequestBody(urls=["https://www.google.com/", "https://www.amazon.com/", "https://www.amazon.in/", "invalid"]))
+    clean = "<main><h1>Library</h1><p>Hours and contact information</p></main>"
+    changed = clean + '<form method="post" action="https://elsewhere.invalid/"><input type="password" disabled></form>'
+    result = inspect_page("https://example.org/", changed, clean, "example.org")
+    page_data = result["page"]
+    summary = dict(status=page_data["status"], verdict=result["verdict"],
+                   changed=bool(page_data.get("changes")), preview=bool(page_data.get("preview")),
+                   receiverMismatch=result["destination"].get("sensitiveForms") is False,
+                   reason=page_data.get("reason"))
+    live = inspect_page("https://example.com/")["page"] if LIVE else {"status":"disabled"}
+    return dict(homepages=[dict(host=r["host"], score=r["screeningScore"], guidance=r["level"],
+                                inputs=len(r["features"])) for r in urls[:3]],
+                invalid=urls[-1]["level"], snapshot=summary,
+                exampleCom=dict(status=live["status"],reason=live.get("reason"),
+                                elements=live.get("counts",{}).get("HTML elements")))
+
+@app.get("/api/demo")
+def demo():
+    return demo_report(int(time.monotonic()//300))
+
+
+if not os.getenv("PHISHLENS_API_ONLY"):
+    app.mount("/", StaticFiles(directory=ROOT / "dist", html=True), name="site")
 if __name__ == "__main__":
     import uvicorn
 

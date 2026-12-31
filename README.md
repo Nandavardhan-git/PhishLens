@@ -1,6 +1,21 @@
 # PhishLens 2.2 · URL screening and static page evidence
 
-Run **python start.py** with Python 3.12 and open http://127.0.0.1:3000 after startup. The built React app is included. First startup downloads the Python packages. Live access is off by default. This checkout does not update the old hosted app.
+[Open the live scanner](https://phishlens-scan.vercel.app/#scan) · [Model insights](https://phishlens-scan.vercel.app/#model) · [Project review](https://phishlens-scan.vercel.app/#review) · [Server checks](https://phishlens-scan.vercel.app/api/demo)
+
+PhishLens answers two questions. Does the address resemble phishing URLs in the training set? Does the page send sensitive information somewhere unexpected? The first check uses 55 inputs. The optional second check reads static HTML, compares snapshots and builds an inert preview. The two results stay visible when they disagree.
+
+## Live deployment
+
+The current demo runs on Vercel with a React frontend and Python FastAPI functions. Use the Vercel link above for review. The older ChatGPT-hosted copy is a separate deployment. Its QR code and results refer to an earlier build.
+
+* Single and bulk scans send URL text to the API without opening the destination. Bulk accepts up to 50 entries. Live page mode fetches a public document with bounded redirects and a size limit. Saved HTML mode parses supplied content without visiting the site.
+* Use only public examples. Avoid personal links, access tokens and private HTML. History is optional and browser-local. There is no account login or shared database. Do not treat the demo as a private security service.
+* [Health](https://phishlens-scan.vercel.app/api/health) shows live-mode availability and per-instance queue counters. The fixed server checks run the model on familiar homepages, compare synthetic HTML and inspect example.com when enabled. Results may be reused for five minutes per instance. A blocked, incomplete or script-rendered page needs further review.
+* The production release was uploaded directly from the checked-out source. Automatic deployment on Git pushes is unverified. For redeployment use the project root, Vite and the included vercel.json. The build verifies the compressed model before packaging the API. Verify /api/health and /api/demo in preview before promoting. Local burst measurements below do not establish hosted capacity.
+
+## Run locally
+
+Run **python start.py** with Python 3.12 and open http://127.0.0.1:3000 after startup. The built React app is included. First startup downloads the Python packages. Live access is off by default locally.
 The trained model is compressed in Git. Startup and Docker unpack and verify it automatically. Before standalone tests or study scripts run `python prepare_model.py` once. This preserves the original model and predictor checksums.
 
 
@@ -25,7 +40,7 @@ The trained model is compressed in Git. Startup and Docker unpack and verify it 
 
 ## Reproduce 2.2
 
-Install requirements-test.txt and scikit-learn==1.8.0. Run python -m unittest -v and python paired_study.py. For UI tests use Node 24, npm ci and npm run build. Start python server.py and run npm run test:ui in another terminal. Keep the default loopback port and live scans disabled. Run python check_api.py after preparing data/3.json. For historical model replication see below. The 2.2 rank study requires the exact data/top.zip checked by rank_study.py, alongside the two original data archives. The daily URL rotates. To replay with the bundled membership table instead, run python rank_study.py --prepare --bundled. This regenerates local dataset files under ignored data/ and the rank artifacts. Never commit the source URL archives. check_snapshots.py separately requests only the fixed benign addresses, and check_pages.py requires PHISHLENS_LIVE=1 and working public DNS.
+Install requirements-test.txt and scikit-learn==1.8.0. Run python -m unittest -v and python paired_study.py. For UI tests use Node 24, npm ci and npm run build. Start python server.py and run npm run test:ui in another terminal. Keep the default loopback port and live scans disabled during local UI tests. Run python check_api.py after preparing data/3.json. For historical model replication see below. The 2.2 rank study requires the exact data/top.zip checked by rank_study.py, alongside the two original data archives. The daily URL rotates. To replay with the bundled membership table instead, run python rank_study.py --prepare --bundled. This regenerates local dataset files under ignored data/ and the rank artifacts. Never commit the source URL archives. check_snapshots.py separately requests only the fixed benign addresses, and check_pages.py requires PHISHLENS_LIVE=1 and working public DNS.
 
 ## Original project documentation
 
