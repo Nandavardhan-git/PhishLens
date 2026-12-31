@@ -35,4 +35,8 @@ def predict(raw):
         row['level']="High risk" if score>=.75 else "Review" if score>=.25 or p>=.75 else "Low risk"
         if p>=.75:
             row["flags"].append("The URL model gave a high score. Verify the address independently even though this homepage is widely used.")
+    if row["features"]["Executable or archive suffix"]:
+        row["flags"].append("This address names an executable or archive. Verify the publisher before downloading.")
+        if row["level"] == "Low risk":
+            row["level"] = "Review"
     return row

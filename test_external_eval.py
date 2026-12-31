@@ -22,3 +22,11 @@ class ExternalEvaluationTests(TestCase):
             self.assertEqual(d["htmlComparison"]["notFullyInspected"],{"partial":1})
             self.assertEqual(d["htmlComparison"]["combinedHighRisk"]["tp"],1)
             self.assertNotIn("example.org",str(d))
+
+    def test_screening_context(self):
+        with TemporaryDirectory() as tmp:
+            labels = Path(tmp)/"labels.csv"
+            labels.write_text("url,label,source,expected_domain\nhttps://amazon.in/,benign,fixture,example.org\n")
+            row = study(labels)["records"][0]
+            self.assertLess(row["urlScore"], row["baseScore"])
+            self.assertNotEqual(row["urlGuidance"], "Low risk")

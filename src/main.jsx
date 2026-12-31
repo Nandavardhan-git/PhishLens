@@ -1026,6 +1026,21 @@ function Insights({ data: d }) {
           </div>
         ))}
       </div>
+      {d.featureAudit && <section className="panel body">
+        <h2>20 metrics · URL screening</h2>
+        <p>Phishing is the positive class. Binary decisions use a 0.50 cutoff. Values are decimals. Lower error rates, Brier score, log loss and calibration error (ECE) are better.</p>
+        <details><summary>Compare the original and screening scores</summary>
+          <table style={{width:"100%",textAlign:"left",fontVariantNumeric:"tabular-nums"}}>
+            <thead><tr><th>Metric</th><th>Original</th><th>Screening</th></tr></thead>
+            <tbody>{Object.entries(d.featureAudit.all.original.metrics).map(([key,value])=>
+              <tr key={key}><th scope="row">{key}</th><td>{value.toFixed(5)}</td><td>{d.featureAudit.all.screening.metrics[key].toFixed(5)}</td></tr>)}</tbody>
+          </table>
+        </details>
+        <details><summary>Check all 55 features</summary>
+          <p>Nonzero counts cover 20,000 test URLs. Splits count forest decisions using each input. The archive warning is a separate rule.</p>
+          <ol>{d.featureAudit.features.map(f=><li key={f.name}>{f.name} · {fmt(f.nonzero)} nonzero · {fmt(f.splits)} splits · {f.errors} mismatches</li>)}</ol>
+        </details>
+      </section>}
       {d.rankStudy && <section className="panel body">
         <h2>Homepage experiment · 2.2</h2>
         <p>On the same 20,000 URLs, the experimental screening score reduced false alarms from {d.rankStudy.overall.before.matrix[1]} to {d.rankStudy.overall.after.matrix[1]} at the 50% cutoff. Phishing recall was {pct(d.rankStudy.overall.after.recall)}.</p>
@@ -1053,7 +1068,7 @@ function Insights({ data: d }) {
             ))}
             <p className="small">Local Python API; small controlled inputs, single server, no network retrieval. Hosted live scanning capacity is not established.</p>
           </details>
-          <p className="small">Experimental classifier corrections were evaluated separately. The source package contains the full selection results and release decision; the deployed score remains the original validated model.</p>
+          <p className="small">Experimental classifier corrections were evaluated separately. The source package contains the full selection results and release decision; the scanner displays the original model and a separate screening score.</p>
         </section>
       )}
       <ExternalStudy d={d} />

@@ -18,10 +18,11 @@ from sklearn.metrics import (
     accuracy_score, average_precision_score, brier_score_loss,
     confusion_matrix, f1_score, precision_score, recall_score, roc_auc_score,
 )
-from predictor import ARTIFACTS, predict
+from predictor import ARTIFACTS
+from rank_context import predict
 from features import parse
 from dataset import identity
-from context_checks import expected_host
+from context_checks import expected_host, check_destination
 from page_analysis import inspect_page
 
 
@@ -96,17 +97,17 @@ def study(csv_file, snapshots=None):
                 seen.add(key)
                 normalized_seen.add(normalized)
                 domains.add(parsed[2])
-                p = predict(url)
+                expected = expected_host(row.get("expected_domain"))
+                p = check_destination(predict(url), expected)
                 record = {
                     "id": key, "source": source, "truth": label,
-                    "urlScore": p["probability"], "urlGuidance": p["level"],
+                    "baseScore": p["probability"], "urlScore": p["screeningScore"], "urlGuidance": p["level"],
                     "hasHTML": bool(row.get("html_file", "").strip()),
                 }
                 if record["hasHTML"]:
                     if snapshots is None:
                         raise ValueError("Supply --snapshots for HTML files.")
                     markup = path_under(snapshots, row["html_file"].strip())
-                    expected = expected_host(row.get("expected_domain"))
                     h = inspect_page(url, markup, expected=expected)
                     record.update({
                         "htmlStatus": h["page"]["status"],
@@ -139,6 +140,7 @@ def study(csv_file, snapshots=None):
         "modelSHA256": digest((ARTIFACTS/"model.json").read_bytes()),
         "labelsSHA256": digest(csv_file.read_bytes()),
         "uniqueDomains": len(domains),
+        "baseUrlOnly": scores([r["truth"] for r in entries], [r["baseScore"] for r in entries]),
         "urlOnly": scores([r["truth"] for r in entries], [r["urlScore"] for r in entries]),
         "bySource": {name:scores([r["truth"] for r in rows],[r["urlScore"] for r in rows]) for name,rows in source_rows.items()},
         "htmlComparison": compare,

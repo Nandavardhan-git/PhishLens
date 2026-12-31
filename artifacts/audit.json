@@ -1,0 +1,643 @@
+{
+  "n": 20000,
+  "testHash": "c0d7bf869beac3e718281fc523a338195636a6866e61526a63d29da9b399a810",
+  "context": {
+    "0": 60
+  },
+  "levels": {
+    "0 Review": 3132,
+    "0 Low risk": 6194,
+    "0 High risk": 674,
+    "1 Review": 2985,
+    "1 High risk": 6520,
+    "1 Low risk": 495
+  },
+  "features": [
+    {
+      "name": "URL length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 325,
+      "splits": 18963
+    },
+    {
+      "name": "Host length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 112,
+      "splits": 16623
+    },
+    {
+      "name": "Domain label length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 43,
+      "splits": 15730
+    },
+    {
+      "name": "Subdomain depth",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 3583,
+      "unique": 18,
+      "splits": 2988
+    },
+    {
+      "name": "Host hyphens",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 2480,
+      "unique": 13,
+      "splits": 2590
+    },
+    {
+      "name": "Host digits",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1951,
+      "unique": 44,
+      "splits": 2014
+    },
+    {
+      "name": "IP address",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 97,
+      "unique": 2,
+      "splits": 30
+    },
+    {
+      "name": "Internationalized host",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 21,
+      "unique": 2,
+      "splits": 11
+    },
+    {
+      "name": "Host entropy",
+      "errors": 0,
+      "maxError": 8.881784197001252e-16,
+      "nonzero": 20000,
+      "unique": 1686,
+      "splits": 22926
+    },
+    {
+      "name": "Digit fraction in host",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1951,
+      "unique": 286,
+      "splits": 3104
+    },
+    {
+      "name": "Longest host label",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 57,
+      "splits": 15672
+    },
+    {
+      "name": "Host keywords",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 443,
+      "unique": 7,
+      "splits": 608
+    },
+    {
+      "name": "URL entropy",
+      "errors": 0,
+      "maxError": 1.7763568394002505e-15,
+      "nonzero": 20000,
+      "unique": 6991,
+      "splits": 24529
+    },
+    {
+      "name": "Digit fraction",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 5671,
+      "unique": 1382,
+      "splits": 9115
+    },
+    {
+      "name": "Symbol fraction",
+      "errors": 0,
+      "maxError": 5.551115123125783e-17,
+      "nonzero": 20000,
+      "unique": 999,
+      "splits": 20337
+    },
+    {
+      "name": "Longest digit run",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 5671,
+      "unique": 32,
+      "splits": 6245
+    },
+    {
+      "name": "Path length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 9054,
+      "unique": 182,
+      "splits": 10282
+    },
+    {
+      "name": "Path segments",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 9053,
+      "unique": 18,
+      "splits": 5240
+    },
+    {
+      "name": "Query length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1586,
+      "unique": 225,
+      "splits": 2330
+    },
+    {
+      "name": "Query fields",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1586,
+      "unique": 14,
+      "splits": 1271
+    },
+    {
+      "name": "Encoded bytes",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 264,
+      "unique": 43,
+      "splits": 390
+    },
+    {
+      "name": "At signs",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 137,
+      "unique": 3,
+      "splits": 150
+    },
+    {
+      "name": "Extra URL schemes",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 128,
+      "unique": 6,
+      "splits": 166
+    },
+    {
+      "name": "Repeated slashes",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 26,
+      "unique": 2,
+      "splits": 57
+    },
+    {
+      "name": "Nonstandard port",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 14,
+      "unique": 2,
+      "splits": 1
+    },
+    {
+      "name": "Sensitive words",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1262,
+      "unique": 9,
+      "splits": 1479
+    },
+    {
+      "name": "Hyphens",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 5134,
+      "unique": 29,
+      "splits": 5018
+    },
+    {
+      "name": "Periods",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 23,
+      "splits": 5890
+    },
+    {
+      "name": "Equals signs",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1517,
+      "unique": 17,
+      "splits": 1333
+    },
+    {
+      "name": "Uncommon suffix",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 3029,
+      "unique": 2,
+      "splits": 2361
+    },
+    {
+      "name": "Label entropy",
+      "errors": 0,
+      "maxError": 8.881784197001252e-16,
+      "nonzero": 19983,
+      "unique": 778,
+      "splits": 22053
+    },
+    {
+      "name": "Label vowel fraction",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 18943,
+      "unique": 159,
+      "splits": 20676
+    },
+    {
+      "name": "Longest consonant run",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 19779,
+      "unique": 12,
+      "splits": 12279
+    },
+    {
+      "name": "Label digit transitions",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1226,
+      "unique": 19,
+      "splits": 1286
+    },
+    {
+      "name": "Longest repeated run",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 7,
+      "splits": 5715
+    },
+    {
+      "name": "Distinct host characters",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 34,
+      "splits": 13822
+    },
+    {
+      "name": "Suffix length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 12,
+      "splits": 4219
+    },
+    {
+      "name": "Organization suffix",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1462,
+      "unique": 2,
+      "splits": 1994
+    },
+    {
+      "name": "Education or government suffix",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 693,
+      "unique": 2,
+      "splits": 1459
+    },
+    {
+      "name": "Country suffix",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 4974,
+      "unique": 2,
+      "splits": 3471
+    },
+    {
+      "name": "Brand outside its domain",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 271,
+      "unique": 2,
+      "splits": 428
+    },
+    {
+      "name": "Short link service",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 0,
+      "unique": 1,
+      "splits": 48
+    },
+    {
+      "name": "File extension length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 4368,
+      "unique": 15,
+      "splits": 4042
+    },
+    {
+      "name": "Server-side file",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1357,
+      "unique": 2,
+      "splits": 1396
+    },
+    {
+      "name": "Executable or archive suffix",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 0,
+      "unique": 1,
+      "splits": 0
+    },
+    {
+      "name": "Path uppercase fraction",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1869,
+      "unique": 457,
+      "splits": 4280
+    },
+    {
+      "name": "Path entropy",
+      "errors": 0,
+      "maxError": 8.881784197001252e-16,
+      "nonzero": 9053,
+      "unique": 3555,
+      "splits": 12084
+    },
+    {
+      "name": "Longest path segment",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 9053,
+      "unique": 151,
+      "splits": 9885
+    },
+    {
+      "name": "Fragment length",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 42,
+      "unique": 24,
+      "splits": 20
+    },
+    {
+      "name": "Decoded sensitive terms in path",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 699,
+      "unique": 7,
+      "splits": 815
+    },
+    {
+      "name": "Query entropy",
+      "errors": 0,
+      "maxError": 1.7763568394002505e-15,
+      "nonzero": 1581,
+      "unique": 1029,
+      "splits": 2472
+    },
+    {
+      "name": "Long encoded token",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 1545,
+      "unique": 2,
+      "splits": 688
+    },
+    {
+      "name": "Extra domain in path",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 141,
+      "unique": 2,
+      "splits": 110
+    },
+    {
+      "name": "Character repetition in path",
+      "errors": 0,
+      "maxError": 1.1102230246251565e-16,
+      "nonzero": 8648,
+      "unique": 868,
+      "splits": 10978
+    },
+    {
+      "name": "Character pattern logit",
+      "errors": 0,
+      "maxError": 0.0,
+      "nonzero": 20000,
+      "unique": 19996,
+      "splits": 36381
+    }
+  ],
+  "all": {
+    "original": {
+      "matrix": [
+        8587,
+        1413,
+        2408,
+        7592
+      ],
+      "metrics": {
+        "Accuracy": 0.80895,
+        "Precision": 0.8430871737923376,
+        "Recall": 0.7592,
+        "Specificity": 0.8587,
+        "F1": 0.7989476453564851,
+        "NPV": 0.7809913597089586,
+        "FPR": 0.1413,
+        "FNR": 0.2408,
+        "FDR": 0.15691282620766242,
+        "FOR": 0.2190086402910414,
+        "Balanced accuracy": 0.8089500000000001,
+        "Macro precision": 0.8120392667506481,
+        "Macro recall": 0.8089500000000001,
+        "Macro F1": 0.808475966045711,
+        "MCC": 0.6209815825372367,
+        "ROC AUC": 0.89277298,
+        "Average precision": 0.9001142589844099,
+        "Brier score": 0.13312218679268645,
+        "Log loss": 0.41522975569877474,
+        "ECE (10 bins)": 0.03377500617940237
+      }
+    },
+    "screening": {
+      "matrix": [
+        8595,
+        1405,
+        2408,
+        7592
+      ],
+      "metrics": {
+        "Accuracy": 0.80935,
+        "Precision": 0.843836834500389,
+        "Recall": 0.7592,
+        "Specificity": 0.8595,
+        "F1": 0.7992840974890772,
+        "NPV": 0.781150595292193,
+        "FPR": 0.1405,
+        "FNR": 0.2408,
+        "FDR": 0.15616316549961098,
+        "FOR": 0.21884940470780695,
+        "Balanced accuracy": 0.80935,
+        "Macro precision": 0.812493714896291,
+        "Macro recall": 0.80935,
+        "Macro F1": 0.8088693019940745,
+        "MCC": 0.6218357683606424,
+        "ROC AUC": 0.8934688399999999,
+        "Average precision": 0.9005223949724399,
+        "Brier score": 0.13279141124477156,
+        "Log loss": 0.4141890064039796,
+        "ECE (10 bins)": 0.03402940533248556
+      }
+    }
+  },
+  "uci": {
+    "original": {
+      "matrix": [
+        4469,
+        531,
+        1326,
+        3674
+      ],
+      "metrics": {
+        "Accuracy": 0.8143,
+        "Precision": 0.8737217598097503,
+        "Recall": 0.7348,
+        "Specificity": 0.8938,
+        "F1": 0.798261814231396,
+        "NPV": 0.7711820534943917,
+        "FPR": 0.1062,
+        "FNR": 0.2652,
+        "FDR": 0.1262782401902497,
+        "FOR": 0.22881794650560827,
+        "Balanced accuracy": 0.8143,
+        "Macro precision": 0.822451906652071,
+        "Macro recall": 0.8143,
+        "Macro F1": 0.8131188645033774,
+        "MCC": 0.6366997228230775,
+        "ROC AUC": 0.89056938,
+        "Average precision": 0.9098029159768557,
+        "Brier score": 0.12971246641455958,
+        "Log loss": 0.40616944218214013,
+        "ECE (10 bins)": 0.024651784002000222
+      }
+    },
+    "screening": {
+      "matrix": [
+        4477,
+        523,
+        1326,
+        3674
+      ],
+      "metrics": {
+        "Accuracy": 0.8151,
+        "Precision": 0.8753871813199905,
+        "Recall": 0.7348,
+        "Specificity": 0.8954,
+        "F1": 0.7989561813634881,
+        "NPV": 0.771497501292435,
+        "FPR": 0.1046,
+        "FNR": 0.2652,
+        "FDR": 0.12461281868000953,
+        "FOR": 0.22850249870756506,
+        "Balanced accuracy": 0.8150999999999999,
+        "Macro precision": 0.8234423413062127,
+        "Macro recall": 0.8150999999999999,
+        "Macro F1": 0.8139000105188263,
+        "MCC": 0.6384878440364785,
+        "ROC AUC": 0.8919262600000001,
+        "Average precision": 0.9106091169490282,
+        "Brier score": 0.12908641542637483,
+        "Log loss": 0.4042312540173962,
+        "ECE (10 bins)": 0.02498121805229967
+      }
+    }
+  },
+  "kaggle": {
+    "original": {
+      "matrix": [
+        4118,
+        882,
+        1082,
+        3918
+      ],
+      "metrics": {
+        "Accuracy": 0.8036,
+        "Precision": 0.81625,
+        "Recall": 0.7836,
+        "Specificity": 0.8236,
+        "F1": 0.7995918367346939,
+        "NPV": 0.791923076923077,
+        "FPR": 0.1764,
+        "FNR": 0.2164,
+        "FDR": 0.18375,
+        "FOR": 0.20807692307692308,
+        "Balanced accuracy": 0.8036,
+        "Macro precision": 0.8040865384615385,
+        "Macro recall": 0.8036,
+        "Macro F1": 0.8035214085634255,
+        "MCC": 0.6076863436903057,
+        "ROC AUC": 0.89254398,
+        "Average precision": 0.884943561755882,
+        "Brier score": 0.13653190717081334,
+        "Log loss": 0.42429006921540924,
+        "ECE (10 bins)": 0.049566206555189896
+      }
+    },
+    "screening": {
+      "matrix": [
+        4118,
+        882,
+        1082,
+        3918
+      ],
+      "metrics": {
+        "Accuracy": 0.8036,
+        "Precision": 0.81625,
+        "Recall": 0.7836,
+        "Specificity": 0.8236,
+        "F1": 0.7995918367346939,
+        "NPV": 0.791923076923077,
+        "FPR": 0.1764,
+        "FNR": 0.2164,
+        "FDR": 0.18375,
+        "FOR": 0.20807692307692308,
+        "Balanced accuracy": 0.8036,
+        "Macro precision": 0.8040865384615385,
+        "Macro recall": 0.8036,
+        "Macro F1": 0.8035214085634255,
+        "MCC": 0.6076863436903057,
+        "ROC AUC": 0.8926515399999999,
+        "Average precision": 0.8849990418064868,
+        "Brier score": 0.1364964070631683,
+        "Log loss": 0.424146758790563,
+        "ECE (10 bins)": 0.04970449269810285
+      }
+    }
+  }
+}

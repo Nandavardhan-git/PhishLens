@@ -4,6 +4,13 @@
 
 PhishLens answers two questions. Does the address resemble phishing URLs in the training set? Does the page send sensitive information somewhere unexpected? The first check uses 55 inputs. The optional second check reads static HTML, compares snapshots and builds an inert preview. The two results stay visible when they disagree.
 
+## Evaluation update · 31 December 2026
+
+[Detailed evaluation](EVALUATION.md) · [Machine-readable results](artifacts/audit.json)
+
+On 20,000 held-out URLs, screening precision was **84.38%**, recall **75.92%** and phishing F1 **79.93%** at 0.50. The scanner missed 2,408 phishing URLs. All 55 features matched the reference calculations. The forest uses 54 in splits. Executable and archive suffixes trigger a separate download warning. Model Insights now shows 20 metrics and feature coverage.
+
+
 ## Live deployment
 
 The current demo runs on Vercel with a React frontend and Python FastAPI functions. Use the Vercel link above for review. The older ChatGPT-hosted copy is a separate deployment. Its QR code and results refer to an earlier build.

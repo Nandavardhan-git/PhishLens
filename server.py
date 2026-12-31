@@ -154,6 +154,7 @@ def evaluation():
         "releaseVerification": json.loads((ROOT / "artifacts/release-verification.json").read_text())
         if (ROOT / "artifacts/release-verification.json").is_file()
         else None,
+        "featureAudit": json.loads((ROOT / "artifacts/audit.json").read_text()),
         "rankStudy": json.loads((ROOT / "artifacts/rank-study.json").read_text()),
         "bundle": False,
     }

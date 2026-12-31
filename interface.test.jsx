@@ -54,6 +54,8 @@ test('React controls with a running local FastAPI instance',async()=>{
  await click('Clear');await click('Cancel');await click('Clear');await click('Clear history')
  await s.findByText('No scans yet')
  await nav('Model Insights','Homepage experiment · 2.2')
+ await u.click(s.getByText('Compare the original and screening scores'));s.getByText('0.84384')
+ await u.click(s.getByText('Check all 55 features'));expect(s.getAllByText(/0 mismatches/)).toHaveLength(55)
  await nav('Project Review','Print review')
  await nav('URL Scanner','Phishing URL Scanner')
 },40000)
