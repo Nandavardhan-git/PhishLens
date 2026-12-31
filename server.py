@@ -9,7 +9,7 @@ LIVE = os.getenv("PHISHLENS_LIVE", "0") == "1"
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from predictor import predict
+from rank_context import predict
 from page_analysis import inspect_page, incomplete_page
 from page_queue import PageQueue, PageAdmissionError
 from starlette.concurrency import run_in_threadpool
@@ -116,7 +116,7 @@ async def page(body: PageRequest):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ready", "live": LIVE, "appRelease": "2.1", "pageQueue": app.state.page_queue.status()}
+    return {"status": "ready", "live": LIVE, "appRelease": "2.2", "pageQueue": app.state.page_queue.status()}
 
 
 @app.get("/api/evaluation")
@@ -145,6 +145,7 @@ def evaluation():
         "releaseVerification": json.loads((ROOT / "artifacts/release-verification.json").read_text())
         if (ROOT / "artifacts/release-verification.json").is_file()
         else None,
+        "rankStudy": json.loads((ROOT / "artifacts/rank-study.json").read_text()),
         "bundle": False,
     }
 

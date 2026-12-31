@@ -12,3 +12,5 @@
 !artifacts/
 !dist/
 !licenses/
+!rank_context.py
+!prepare_model.py

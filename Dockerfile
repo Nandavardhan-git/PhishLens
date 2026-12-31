@@ -3,8 +3,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOST=0.0.0.0 PORT=3000 PHISHLEN
 WORKDIR /app
 COPY --chown=10001:10001 runtime-lock.txt .
 RUN --mount=type=secret,id=proxy_ca if [ -f /run/secrets/proxy_ca ]; then export PIP_CERT=/run/secrets/proxy_ca; fi; python -m pip install --no-cache-dir -r runtime-lock.txt
-COPY --chown=10001:10001 server.py page_queue.py page_analysis.py context_checks.py page_fetch.py layout.py features.py predictor.py patterns.py ./
+COPY --chown=10001:10001 server.py page_queue.py page_analysis.py context_checks.py page_fetch.py layout.py features.py rank_context.py predictor.py patterns.py ./
 COPY --chown=10001:10001 artifacts/ artifacts/
+COPY prepare_model.py ./
+RUN python prepare_model.py
 COPY --chown=10001:10001 dist/ dist/
 COPY --chown=10001:10001 licenses/ licenses/
 USER 10001:10001

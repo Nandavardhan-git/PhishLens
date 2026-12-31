@@ -368,11 +368,11 @@ def analyze_page(raw, markup, baseline=None):
             if report["level"] == "Low risk":
                 report["level"] = "Review"
     if len(hops) > 1:
-        from predictor import predict
+        from rank_context import predict
 
         landing = predict(url)
         report["landingLevel"] = landing["level"]
-        report["landingProbability"] = landing["probability"]
+        report["landingProbability"] = landing["screeningScore"]
     return report
 
 
@@ -394,7 +394,7 @@ def combine_report(result, page, expected):
 
 
 def incomplete_page(raw, mode, reason, expected=None, code="unavailable", retry_after=None):
-    from predictor import predict
+    from rank_context import predict
     result = predict(raw)
     result["urlLevel"] = result["level"]
     result["mode"] = mode
@@ -408,7 +408,7 @@ def incomplete_page(raw, mode, reason, expected=None, code="unavailable", retry_
 
 
 def inspect_page(raw, markup=None, baseline=None, expected=None):
-    from predictor import predict
+    from rank_context import predict
 
     result = predict(raw)
     result["urlLevel"] = result["level"]

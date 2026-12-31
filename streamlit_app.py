@@ -3,7 +3,7 @@
 import streamlit as st
 import json, os
 from context_checks import check_destination, expected_host
-from predictor import predict, ARTIFACTS
+from rank_context import predict, ARTIFACTS
 from page_analysis import inspect_page
 
 st.set_page_config(page_title="PhishLens", page_icon="🔎")
@@ -84,7 +84,9 @@ if "report" in st.session_state:
             "The overall verdict incorporates separate HTML rules. Static analysis cannot inspect content created by scripts."
         )
     st.text("Scanned host: " + r["host"])
-    st.metric("URL model risk", f"{r['probability']:.1%}")
+    st.metric("Original URL model", f"{r['probability']:.1%}")
+    st.metric("Screening score", f"{r['screeningScore']:.1%}")
+    if r["homepageContext"]: st.caption("Exact ranked homepage. Popularity cannot prove safety.")
     st.write("URL prediction at the 50% threshold", r["classification"])
     for warning in r["flags"]:
         st.warning(warning)
