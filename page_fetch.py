@@ -43,7 +43,10 @@ def target(raw):
     ):
         raise PageError(PUBLIC_ONLY)
     # Absolute DNS names avoid the machine's local search domains.
-    answers = socket.getaddrinfo(host + ".", port, socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        answers = socket.getaddrinfo(host + ".", port, socket.AF_INET, socket.SOCK_STREAM)
+    except socket.gaierror as exc:
+        raise PageError("DNS lookup failed. Check connectivity or use saved HTML.") from exc
     ips = [a[4][0] for a in answers]
     if not ips or not all(public_v4(a) for a in ips):
         raise PageError(PUBLIC_ONLY)

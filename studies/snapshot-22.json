@@ -1,0 +1,226 @@
+{
+  "example.com": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 10,
+      "Headings": 0,
+      "Forms": 0,
+      "Off-site forms": 0,
+      "Input fields": 0,
+      "Sensitive fields": 0,
+      "Links": 0,
+      "Off-site links": 0,
+      "Mismatched links": 0,
+      "Scripts": 1,
+      "Off-site scripts": 0,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 0
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484"
+  },
+  "www.python.org": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 832,
+      "Headings": 14,
+      "Forms": 1,
+      "Off-site forms": 0,
+      "Input fields": 1,
+      "Sensitive fields": 0,
+      "Links": 215,
+      "Off-site links": 43,
+      "Mismatched links": 0,
+      "Scripts": 11,
+      "Off-site scripts": 2,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 1
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "f7fd317d69354043b72b9b459e629c40713a89d320c27c2a18efebfa9d2bbc06"
+  },
+  "docs.python.org": {
+    "skipped": 302,
+    "size": 138
+  },
+  "www.w3.org": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 374,
+      "Headings": 16,
+      "Forms": 0,
+      "Off-site forms": 0,
+      "Input fields": 0,
+      "Sensitive fields": 0,
+      "Links": 102,
+      "Off-site links": 2,
+      "Mismatched links": 0,
+      "Scripts": 4,
+      "Off-site scripts": 0,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 9
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "3dce34f830664ba1608cfd1b8fbc2951f58bb4270a469e41a9dd989fed6b476c"
+  },
+  "www.iana.org": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 122,
+      "Headings": 4,
+      "Forms": 0,
+      "Off-site forms": 0,
+      "Input fields": 0,
+      "Sensitive fields": 0,
+      "Links": 36,
+      "Off-site links": 4,
+      "Mismatched links": 0,
+      "Scripts": 4,
+      "Off-site scripts": 0,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 0
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "8c23a47fe7ff0a3d982760f6b46938ec98e41ee07011455d741afa6ce8841273"
+  },
+  "www.wikipedia.org": {
+    "skipped": 403,
+    "size": 126
+  },
+  "www.gnu.org": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 399,
+      "Headings": 7,
+      "Forms": 0,
+      "Off-site forms": 0,
+      "Input fields": 0,
+      "Sensitive fields": 0,
+      "Links": 116,
+      "Off-site links": 26,
+      "Mismatched links": 0,
+      "Scripts": 0,
+      "Off-site scripts": 0,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 13
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "7bed8a0c997541ff07cffd06a9f9a45cce4c2f83e13901004734abf5c5acdc19"
+  },
+  "www.kernel.org": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 307,
+      "Headings": 4,
+      "Forms": 0,
+      "Off-site forms": 0,
+      "Input fields": 1,
+      "Sensitive fields": 0,
+      "Links": 97,
+      "Off-site links": 12,
+      "Mismatched links": 0,
+      "Scripts": 0,
+      "Off-site scripts": 0,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 8
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "769c91713ed46e7cac222bca6a0e462ec7133284be7dacfa64db819457def8e0"
+  },
+  "www.debian.org": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 267,
+      "Headings": 21,
+      "Forms": 1,
+      "Off-site forms": 0,
+      "Input fields": 9,
+      "Sensitive fields": 0,
+      "Links": 37,
+      "Off-site links": 1,
+      "Mismatched links": 0,
+      "Scripts": 0,
+      "Off-site scripts": 0,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 16
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "f510266164f9c9dc0a70742097d6c70b79b0904a06555f5a3f38b81b556954ef"
+  },
+  "www.mozilla.org": {
+    "status": "inspected",
+    "preview": true,
+    "counts": {
+      "HTML elements": 527,
+      "Headings": 27,
+      "Forms": 0,
+      "Off-site forms": 0,
+      "Input fields": 0,
+      "Sensitive fields": 0,
+      "Links": 136,
+      "Off-site links": 25,
+      "Mismatched links": 0,
+      "Scripts": 8,
+      "Off-site scripts": 0,
+      "Frames": 0,
+      "Hidden off-site frames": 0,
+      "Images": 12
+    },
+    "checks": {
+      "Forms": true,
+      "Input fields": true,
+      "Scripts": true,
+      "Images": true
+    },
+    "sha256": "b2b83a9ba00d7ce31d5e4030b840ad4b633046024fd563388b5e90441fda9434"
+  }
+}

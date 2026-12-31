@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parent
 @asynccontextmanager
 async def lifespan(app):
-    app.state.page_queue = PageQueue(workers=4, max_waiting=32, wait_timeout=10)
+    app.state.page_queue = PageQueue(workers=4, max_waiting=48, wait_timeout=10)
     try:
         yield
     finally:

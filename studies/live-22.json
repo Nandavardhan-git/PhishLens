@@ -1,0 +1,62 @@
+{
+  "example.com": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.python.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "docs.python.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.w3.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.iana.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.wikipedia.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.gnu.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.kernel.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.debian.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ],
+  "www.mozilla.org": [
+    "unavailable",
+    "DNS lookup failed. Check connectivity or use saved HTML.",
+    null,
+    false
+  ]
+}
