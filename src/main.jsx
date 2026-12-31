@@ -195,7 +195,7 @@ function Badge({ level }) {
   return (
     <span className={"badge " + colors[level]}>
       <Icon size={15} />
-      {level === "Review" ? "Suspicious" : level}
+      {level === "Review" ? "Review" : level}
     </span>
   );
 }
@@ -205,9 +205,9 @@ function Score({ r }) {
   ) : (
     <div className={"score " + colors[r.urlLevel || r.level]}>
       <i>
-        <b style={{ width: r.probability * 100 + "%" }} />
+        <b style={{ width: (r.screeningScore ?? r.probability) * 100 + "%" }} />
       </i>
-      {Math.round(r.probability * 100)}%
+      {Math.round((r.screeningScore ?? r.probability) * 100)}%
     </div>
   );
 }
@@ -264,7 +264,7 @@ function Rows({ data, onOpen, samples = false }) {
       <div className="row headings">
         <span>URL</span>
         <span>Verdict</span>
-        <span>Model score</span>
+        <span>Screening score</span>
         <span>{samples ? "Test case" : "Scanned"}</span>
         <span />
       </div>
@@ -382,16 +382,17 @@ function Result({ r, onDelete, rerun }) {
               <div>
                 <Badge level={displayedLevel(r)} />
                 <strong>
-                  {(r.probability * 100).toFixed(1)}% <small>URL model score</small>
+                  {((r.screeningScore ?? r.probability) * 100).toFixed(1)}% <small>screening score</small>
                 </strong>
               </div>
               <i>
-                <b style={{ width: 100 * r.probability + "%" }} />
+                <b style={{ width: 100 * (r.screeningScore ?? r.probability) + "%" }} />
               </i>
             </div>
           )}
           <p className="small" role="note">
-            A URL model score is an estimate from learned URL patterns, not proof of phishing or an independently verified probability. A legitimate URL can receive a high score, and a malicious URL can receive a low score.
+            Screening scores are study estimates. They cannot establish who owns a site or whether it is safe. 
+            {r.homepageContext && <> This exact homepage appears in a saved Tranco top 10,000 list. Experimental adjustment from {pct(r.probability)} to {pct(r.screeningScore)}. No phishing examples qualified during calibration. Paths, queries and other subdomains receive no adjustment.</>}
           </p>
           <p>
             {r.level === "High risk"
@@ -406,7 +407,7 @@ function Result({ r, onDelete, rerun }) {
               Actual host<strong>{r.host}</strong>
             </div>
             <div>
-              Binary model prediction<strong>{r.classification} (model)</strong>
+              Original URL model<strong>{r.classification} · {pct(r.probability)}</strong>
             </div>
             <div>
               Fixed rules<strong>{r.heuristic ? "Flagged" : "No match"}</strong>
@@ -423,7 +424,7 @@ function Result({ r, onDelete, rerun }) {
               ))}
             </>
           )}
-          <h3>What influenced the URL score?</h3>
+          <h3>What influenced the original model?</h3>
           {top.map(([k, n]) => (
             <div className="driver" key={k}>
               <span>
@@ -435,7 +436,7 @@ function Result({ r, onDelete, rerun }) {
             </div>
           ))}
           <p className="small">
-            These features moved the URL model score most. The binary model cutoff is 50%; user guidance uses separate bands (below 25%, 25–74.99%, and 75% or above). Additional evidence may raise the warning. The model only uses the link text.
+            These features explain the original URL model before any homepage adjustment. The binary model cutoff is 50%; user guidance uses separate bands (below 25%, 25–74.99%, and 75% or above). Additional evidence may raise the warning. The base model only uses the link text.
           </p>
           <details>
             <summary>
@@ -632,7 +633,7 @@ function Scanner({
           </div>
           <span className="privacy">
             <LockKeyhole size={14} />
-            {page ? "Static HTML analysis" : "URL-only analysis"}
+            {page ? "Static HTML analysis" : "Offline URL analysis"}
           </span>
         </div>
         <form onSubmit={go}>
@@ -783,7 +784,7 @@ function Scanner({
                   Load {tests.length} test cases
                 </button>
               ) : (
-                ["Low risk", "Suspicious", "High risk"].map((v, i) => (
+                ["Low risk", "Review", "High risk"].map((v, i) => (
                   <button
                     type="button"
                     key={v}
@@ -934,7 +935,7 @@ function Archive({ records, open, clear, cases }) {
               ),
             ].map((t) => (
               <option key={t} value={t}>
-                {t === "Review" ? "Suspicious" : t}
+                {t === "Review" ? "Review" : t}
               </option>
             ))}
           </select>
@@ -1025,10 +1026,15 @@ function Insights({ data: d }) {
           </div>
         ))}
       </div>
+      {d.rankStudy && <section className="panel body">
+        <h2>Homepage experiment · 2.2</h2>
+        <p>On the same 20,000 URLs, the experimental screening score reduced false alarms from {d.rankStudy.overall.before.matrix[1]} to {d.rankStudy.overall.after.matrix[1]} at the 50% cutoff. Phishing recall was {pct(d.rankStudy.overall.after.recall)}.</p>
+        <p>Only {d.rankStudy.overall.matches} test homepages qualified. None was labelled phishing. This later ranking cannot establish how the scanner would have performed at the time of collection. The original study is shown separately below.</p>
+      </section>}
       <Impact d={d} />
       {d.releaseVerification && (
         <section className="panel body">
-          <h2>Release 2.1 verification</h2>
+          <h2>Previous release · 2.1 verification</h2>
           <p>
             The original training, validation, calibration and test split fingerprints and the 20,000-URL confusion matrix were independently reproduced. The frozen URL model's evaluation is unchanged.
           </p>

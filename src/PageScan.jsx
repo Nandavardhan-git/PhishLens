@@ -201,15 +201,15 @@ export function PageExamples({
 }
 export function PageReport({ r }) {
   const p = r.page;
-  const words = (l) => (l === "Review" ? "Suspicious" : l);
+  const words = (l) => (l === "Review" ? "Review" : l);
   const available = p.status !== "unavailable" && Boolean(p.counts);
   const complete = p.status === "inspected";
   return (
     <section className="htmlreport">
       <div className="evidence">
         <div>
-          <span>URL model score</span>
-          <strong>{(100 * r.probability).toFixed(1)}%</strong>
+          <span>screening score</span>
+          <strong>{(100 * (r.screeningScore ?? r.probability)).toFixed(1)}%</strong>
         </div>
         <div>
           <span>Page checks</span>
@@ -326,7 +326,7 @@ export function PageReport({ r }) {
         </>
       )}
       <p className="small">
-        The strongest warning sets the guidance. An incomplete inspection is never presented as a clean result. Static rules do not change the URL model score; JavaScript interactions and visual impersonation may be missed.
+        The strongest warning sets the guidance. An incomplete inspection is never presented as a clean result. Static rules do not change the screening score; JavaScript interactions and visual impersonation may be missed.
       </p>
     </section>
   );
