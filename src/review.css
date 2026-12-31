@@ -1,0 +1,149 @@
+.scanopts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.scanopts .textbtn,
+.scanopts label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.scanopts .textbtn:hover,
+.scanopts label:hover {
+  color: var(--blue);
+}
+.scanopts input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.scanopts input[role="switch"] {
+  appearance: none;
+  width: 29px;
+  height: 17px;
+  background: var(--muted);
+  border-radius: 16px;
+  padding: 3px;
+}
+.scanopts input[role="switch"]:checked {
+  background: var(--blue);
+}
+.scanopts input[role="switch"]:before {
+  display: block;
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--paper);
+  border-radius: 100%;
+}
+.scanopts input[role="switch"]:checked:before {
+  transform: translateX(12px);
+}
+.domainentry {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.domainentry input,
+.external select {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+  color: var(--ink);
+  font-size: 14px;
+  max-width: 100%;
+}
+.domainentry input {
+  width: 235px;
+}
+.deltaBox {
+  padding: 15px 18px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+}
+.deltaBox h3 {
+  margin: 0;
+}
+.deltaBox p:last-child {
+  margin-bottom: 0;
+}
+.external .between {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.external .between h2 {
+  margin: 0;
+}
+.bench {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0;
+  font-variant-numeric: tabular-nums;
+}
+.bench > div {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+  padding: 17px 21px;
+  border-top: 1px solid var(--border);
+}
+.bench > div > *:first-child {
+  text-align: left;
+}
+.bench .benchhead {
+  border: none;
+  background: var(--soft);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+.focusrow {
+  background: var(--tint);
+  color: var(--blue);
+}
+@media (max-width: 620px) {
+  .domainentry {
+    display: grid;
+    gap: 8px;
+  }
+  .bench > div {
+    grid-template-columns: 1.4fr 1fr 0.8fr 1fr;
+    font-size: 12px;
+    gap: 5px;
+    padding: 14px 8px;
+  }
+  .bench .benchhead {
+    font-size: 11px;
+  }
+  .external select {
+    width: 100%;
+  }
+  .scanopts {
+    gap: 9px;
+  }
+  .scanopts .textbtn,
+  .scanopts label {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "method": "Publisher-listed document paths, selected by original validation and publisher-domain validation",
+  "split_hashes": [
+    "b12eb3abbc8ca073414f08a210085bcff0a2e74d8466e97adf6db3f29b8b43cd",
+    "6ecfd3502d1279556646342a48fca084f0c50ea91be8ce82ea60840f16a20073",
+    "2b44c106e8eb04e99ce74b2fd0aca32c5da3b20efef2bd355520d8896110a716",
+    "c0d7bf869beac3e718281fc523a338195636a6866e61526a63d29da9b399a810"
+  ],
+  "training_publisher_urls": 1506,
+  "publisher_validation_urls": 212,
+  "publisher_training_domains": 11,
+  "publisher_validation_domains": 2,
+  "source_manifest": [
+    {
+      "origin": "https://kubernetes.io/sitemap.xml",
+      "domain": "kubernetes.io",
+      "bucket": 1,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.djangoproject.com/sitemap.xml",
+      "domain": "djangoproject.com",
+      "bucket": 8,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://fastapi.tiangolo.com/sitemap.xml",
+      "domain": "tiangolo.com",
+      "bucket": 6,
+      "reason": "ok",
+      "sha256": "f000e5a79aa50e436f0805872817b9ca627bb5fc11e25566e727392e55296fb9",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://www.postgresql.org/sitemap.xml",
+      "domain": "postgresql.org",
+      "bucket": 1,
+      "reason": "ok",
+      "sha256": "af4fb6f0ec9d3e973893ebb03187b950f3701a8c3c944f0a92d5eea826af1e77",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://doc.rust-lang.org/sitemap.xml",
+      "domain": "rust-lang.org",
+      "bucket": 1,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.gitlab.com/sitemap.xml",
+      "domain": "gitlab.com",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.docker.com/sitemap.xml",
+      "domain": "docker.com",
+      "bucket": 7,
+      "reason": "ok",
+      "sha256": "4a3657b3486456164183e4eae333aff730b2323be07c7fef9faf31a3dab01e5b",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://docs.aws.amazon.com/sitemap.xml",
+      "domain": "amazon.com",
+      "bucket": 1,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.redhat.com/sitemap.xml",
+      "domain": "redhat.com",
+      "bucket": 1,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.ibm.com/sitemap.xml",
+      "domain": "ibm.com",
+      "bucket": 8,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.oracle.com/sitemap.xml",
+      "domain": "oracle.com",
+      "bucket": 7,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.digitalocean.com/sitemap.xml",
+      "domain": "digitalocean.com",
+      "bucket": 4,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://developers.cloudflare.com/sitemap.xml",
+      "domain": "cloudflare.com",
+      "bucket": 4,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.npmjs.com/sitemap.xml",
+      "domain": "npmjs.com",
+      "bucket": 8,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.elastic.co/sitemap.xml",
+      "domain": "elastic.co",
+      "bucket": 7,
+      "reason": "ValueError",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://svelte.dev/sitemap.xml",
+      "domain": "svelte.dev",
+      "bucket": 0,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://react.dev/sitemap.xml",
+      "domain": "react.dev",
+      "bucket": 3,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://vuejs.org/sitemap.xml",
+      "domain": "vuejs.org",
+      "bucket": 3,
+      "reason": "ok",
+      "sha256": "8a182248682ceb526f75ec12ab5ed09a75ccd4a885edff6b2706d1b539da6759",
+      "selectedCount": 107
+    },
+    {
+      "origin": "https://angular.dev/sitemap.xml",
+      "domain": "angular.dev",
+      "bucket": 1,
+      "reason": "ok",
+      "sha256": "753319d7594bc2c1ebc116b6eb00443ae470f740895640448c8a7ca419b4e585",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://nextjs.org/sitemap.xml",
+      "domain": "nextjs.org",
+      "bucket": 2,
+      "reason": "ok",
+      "sha256": "d79a2257685917e9838a376b3c77ffcd143cb20bd2e4fef54306f4faf208a09e",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://nuxt.com/sitemap.xml",
+      "domain": "nuxt.com",
+      "bucket": 3,
+      "reason": "ok",
+      "sha256": "4e1a89a03875bd086637006810ed619c779694c12e2ff8cf4a265c1dcec53f82",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://www.typescriptlang.org/sitemap.xml",
+      "domain": "typescriptlang.org",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://flask.palletsprojects.com/sitemap.xml",
+      "domain": "palletsprojects.com",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://pandas.pydata.org/sitemap.xml",
+      "domain": "pydata.org",
+      "bucket": 0,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://numpy.org/sitemap.xml",
+      "domain": "numpy.org",
+      "bucket": 4,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.mongodb.com/sitemap.xml",
+      "domain": "mongodb.com",
+      "bucket": 5,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://redis.io/sitemap.xml",
+      "domain": "redis.io",
+      "bucket": 4,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.ansible.com/sitemap.xml",
+      "domain": "ansible.com",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.astro.build/sitemap.xml",
+      "domain": "astro.build",
+      "bucket": 0,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://vite.dev/sitemap.xml",
+      "domain": "vite.dev",
+      "bucket": 4,
+      "reason": "ok",
+      "sha256": "6403993bdacff917e7389ddfca9d655b5ab65a7248072ce8c92d6dafae71dbde",
+      "selectedCount": 49
+    },
+    {
+      "origin": "https://www.ruby-lang.org/sitemap.xml",
+      "domain": "ruby-lang.org",
+      "bucket": 4,
+      "reason": "ok",
+      "sha256": "cbf2d4901569c6d0dd07c31ec8f4a2c848c58c57075abb9f03405447be3a1434",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://www.php.net/sitemap.xml",
+      "domain": "php.net",
+      "bucket": 8,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://go.dev/sitemap.xml",
+      "domain": "go.dev",
+      "bucket": 3,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.jenkins.io/sitemap.xml",
+      "domain": "jenkins.io",
+      "bucket": 5,
+      "reason": "ok",
+      "sha256": "0b4186fa56a753977ebfd6e3823a2e003846780d2264710c98b37bf742d57161",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://www.cisco.com/sitemap.xml",
+      "domain": "cisco.com",
+      "bucket": 0,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.salesforce.com/sitemap.xml",
+      "domain": "salesforce.com",
+      "bucket": 4,
+      "reason": "ValueError",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.atlassian.com/sitemap.xml",
+      "domain": "atlassian.com",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://developer.hashicorp.com/sitemap.xml",
+      "domain": "hashicorp.com",
+      "bucket": 2,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.sqlite.org/sitemap.xml",
+      "domain": "sqlite.org",
+      "bucket": 4,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.scipy.org/sitemap.xml",
+      "domain": "scipy.org",
+      "bucket": 6,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://scikit-learn.org/sitemap.xml",
+      "domain": "scikit-learn.org",
+      "bucket": 8,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.r-project.org/sitemap.xml",
+      "domain": "r-project.org",
+      "bucket": 6,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.figma.com/sitemap.xml",
+      "domain": "figma.com",
+      "bucket": 5,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.notion.so/sitemap.xml",
+      "domain": "notion.so",
+      "bucket": 5,
+      "reason": "cross-domain redirect",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.stripe.com/sitemap.xml",
+      "domain": "stripe.com",
+      "bucket": 3,
+      "reason": "ok",
+      "sha256": "de52a8d2a49111263ed7dcbba16779f319d54ce3c290ebea3ef802841dc7fbec",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://www.shopify.com/sitemap.xml",
+      "domain": "shopify.com",
+      "bucket": 8,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://developer.squareup.com/sitemap.xml",
+      "domain": "squareup.com",
+      "bucket": 5,
+      "reason": "ok",
+      "sha256": "6bf995df6c0d74f32963d9fb145b5289e2a2f06ebbc1c5cb7fbd2090961f4da1",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.w3schools.com/sitemap.xml",
+      "domain": "w3schools.com",
+      "bucket": 2,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.freecodecamp.org/sitemap.xml",
+      "domain": "freecodecamp.org",
+      "bucket": 7,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.educative.io/sitemap.xml",
+      "domain": "educative.io",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.coursera.org/sitemap.xml",
+      "domain": "coursera.org",
+      "bucket": 1,
+      "reason": "index only",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.edx.org/sitemap.xml",
+      "domain": "edx.org",
+      "bucket": 0,
+      "reason": "ok",
+      "sha256": "4d0f4e691ffe55ab520d8576a2dfd4c6f2cc5aa2fe7687d6193957be8254d898",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://www.khanacademy.org/sitemap.xml",
+      "domain": "khanacademy.org",
+      "bucket": 2,
+      "reason": "ParseError",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.codecademy.com/sitemap.xml",
+      "domain": "codecademy.com",
+      "bucket": 8,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.pydantic.dev/sitemap.xml",
+      "domain": "pydantic.dev",
+      "bucket": 3,
+      "reason": "ok",
+      "sha256": "b721dcbddf22e3ac0e11cc86bbf4ee33bf429e9bfed58908e1f111ed5fc718ad",
+      "selectedCount": 150
+    },
+    {
+      "origin": "https://www.selenium.dev/sitemap.xml",
+      "domain": "selenium.dev",
+      "bucket": 4,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://playwright.dev/sitemap.xml",
+      "domain": "playwright.dev",
+      "bucket": 6,
+      "reason": "HTTP 403",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.celeryq.dev/sitemap.xml",
+      "domain": "celeryq.dev",
+      "bucket": 6,
+      "reason": "ok",
+      "sha256": "b5c553aeaacf4d9a8a46284dce28bec5118c61367db99dfb8524e4c67d46bdec",
+      "selectedCount": 62
+    },
+    {
+      "origin": "https://docs.metabrainz.org/sitemap.xml",
+      "domain": "metabrainz.org",
+      "bucket": 1,
+      "reason": "HTTP 503",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://docs.posit.co/sitemap.xml",
+      "domain": "posit.co",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.rust-lang.org/sitemap.xml",
+      "domain": "rust-lang.org",
+      "bucket": 1,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://www.debian.org/sitemap.xml",
+      "domain": "debian.org",
+      "bucket": 2,
+      "reason": "HTTP 404",
+      "selectedCount": 0
+    },
+    {
+      "origin": "https://ubuntu.com/sitemap.xml",
+      "domain": "ubuntu.com",
+      "bucket": 9,
+      "reason": "test bucket untouched",
+      "selectedCount": 0
+    }
+  ],
+  "original_validation": {
+    "matrix": [
+      4244,
+      756,
+      1173,
+      3827
+    ],
+    "macro_f1": 0.8067639838238314,
+    "phishing_recall": 0.7654,
+    "false_positive_rate": 0.1512,
+    "auc": 0.8884307200000001
+  },
+  "original_publisher_validation_fpr": 0.9339622641509434,
+  "original_test": {
+    "matrix": [
+      8587,
+      1413,
+      2408,
+      7592
+    ],
+    "macro_f1": 0.808475966045711,
+    "phishing_recall": 0.7592,
+    "false_positive_rate": 0.1413,
+    "auc": 0.89277298
+  },
+  "candidates": [
+    {
+      "weight": 1.0,
+      "validation": {
+        "matrix": [
+          4240,
+          760,
+          1162,
+          3838
+        ],
+        "macro_f1": 0.80748889435283,
+        "phishing_recall": 0.7676,
+        "false_positive_rate": 0.152,
+        "auc": 0.8870902399999999
+      },
+      "publisher_validation_fpr": 0.8254716981132075,
+      "eligible": true
+    },
+    {
+      "weight": 3.0,
+      "validation": {
+        "matrix": [
+          4232,
+          768,
+          1158,
+          3842
+        ],
+        "macro_f1": 0.807106609152521,
+        "phishing_recall": 0.7684,
+        "false_positive_rate": 0.1536,
+        "auc": 0.88635018
+      },
+      "publisher_validation_fpr": 0.7216981132075472,
+      "eligible": true
+    }
+  ],
+  "selected": {
+    "weight": 3.0,
+    "test": {
+      "matrix": [
+        8507,
+        1493,
+        2333,
+        7667
+      ],
+      "macro_f1": 0.8083619504806479,
+      "phishing_recall": 0.7667,
+      "false_positive_rate": 0.1493,
+      "auc": 0.8918840399999999
+    },
+    "publisher_validation_fpr": 0.7216981132075472
+  },
+  "official_diagnostic": [
+    {
+      "url": "https://docs.python.org/3/",
+      "old": 0.9258741885737053,
+      "new": 0.9121887412079067
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "old": 0.9127512230967388,
+      "new": 0.8376340546859414
+    },
+    {
+      "url": "https://www.microsoft.com/",
+      "old": 0.6097598844958856,
+      "new": 0.6858115121974524
+    },
+    {
+      "url": "https://www.apple.com/",
+      "old": 0.6090602445857072,
+      "new": 0.5918596321472883
+    },
+    {
+      "url": "https://www.google.com/",
+      "old": 0.48292181946575174,
+      "new": 0.4723769649872551
+    },
+    {
+      "url": "https://www.github.com/",
+      "old": 0.4546107598575054,
+      "new": 0.5098241026799046
+    },
+    {
+      "url": "https://www.python.org/",
+      "old": 0.11057432508292137,
+      "new": 0.14645939956895032
+    }
+  ]
+}

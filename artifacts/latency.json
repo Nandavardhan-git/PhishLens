@@ -1,0 +1,25 @@
+{
+  "platform": "x86_64",
+  "python": "3.12.14",
+  "protocol": "Warm localhost API. Three warmups, sequential requests, includes JSON parsing. Synthetic links only.",
+  "single": {
+    "samples": 120,
+    "median_ms": 1.87,
+    "p95_ms": 2.53
+  },
+  "distinct_batch": {
+    "samples": 25,
+    "median_ms": 36.48,
+    "p95_ms": 57.54
+  },
+  "repeated_batch": {
+    "samples": 25,
+    "median_ms": 12.0,
+    "p95_ms": 15.39
+  },
+  "saved_html": {
+    "samples": 20,
+    "median_ms": 221.47,
+    "p95_ms": 296.18
+  }
+}

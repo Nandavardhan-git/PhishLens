@@ -1,0 +1,100 @@
+{
+  "release": "2.1",
+  "modelRelease": "2.0",
+  "date": "2026-12-24",
+  "testsPassed": 40,
+  "testFailures": 0,
+  "modelRetained": true,
+  "splitHashes": [
+    "b12eb3abbc8ca073414f08a210085bcff0a2e74d8466e97adf6db3f29b8b43cd",
+    "6ecfd3502d1279556646342a48fca084f0c50ea91be8ce82ea60840f16a20073",
+    "2b44c106e8eb04e99ce74b2fd0aca32c5da3b20efef2bd355520d8896110a716",
+    "c0d7bf869beac3e718281fc523a338195636a6866e61526a63d29da9b399a810"
+  ],
+  "reproducedMatrix": [
+    8587,
+    1413,
+    2408,
+    7592
+  ],
+  "modelSHA256": "8c766fff8170237fdaa79133699e0ffe562422f828ceb5fd6f12163622f45bfe",
+  "savedHtml20": 20,
+  "url200": 200,
+  "loadTests": [
+    {
+      "mode": "page",
+      "concurrency": 20,
+      "results": {
+        "inspected": 20
+      },
+      "wall_s": 4.1276,
+      "p50_ms": 2620.75,
+      "p95_ms": 3952.65,
+      "max_ms": 4074.29,
+      "throughput": 4.85
+    },
+    {
+      "mode": "page",
+      "concurrency": 40,
+      "results": {
+        "inspected": 36,
+        "unavailable": 4
+      },
+      "wall_s": 5.9349,
+      "p50_ms": 2761.48,
+      "p95_ms": 5590.45,
+      "max_ms": 5918.94,
+      "throughput": 6.74
+    },
+    {
+      "mode": "url",
+      "concurrency": 121,
+      "results": {
+        "scored": 121
+      },
+      "wall_s": 0.6413,
+      "p50_ms": 473.7,
+      "p95_ms": 575.89,
+      "max_ms": 586.89,
+      "throughput": 188.67
+    },
+    {
+      "mode": "url",
+      "concurrency": 200,
+      "results": {
+        "scored": 200
+      },
+      "wall_s": 1.3117,
+      "p50_ms": 712.61,
+      "p95_ms": 1152.76,
+      "max_ms": 1205.21,
+      "throughput": 152.47
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "x86_64",
+    "runtime": "runtime-lock.txt installed; httpx 0.28.1 and scikit-learn 1.8.0 used for tests"
+  },
+  "publicHostUpdated": false,
+  "mixedLoad": [
+    {
+      "mode": "page",
+      "n": 20,
+      "results": {
+        "inspected": 20
+      },
+      "p50_ms": 2649.88,
+      "p95_ms": 3917.29
+    },
+    {
+      "mode": "url",
+      "n": 200,
+      "results": {
+        "scored": 200
+      },
+      "p50_ms": 1399.36,
+      "p95_ms": 2164.95
+    }
+  ]
+}

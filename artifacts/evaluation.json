@@ -1,0 +1,622 @@
+{
+  "date": "2026-12-14",
+  "seed": 2311,
+  "sklearn": "1.8.0",
+  "sources": {
+    "uci": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "kaggle": "8d085ce1fb4e462111e233a6a302970f699264ae129e3f6e5ac0496f5b69ca79"
+  },
+  "audit": {
+    "raw": 886986,
+    "invalid": 4382,
+    "excluded": 128977,
+    "duplicates": 6442,
+    "clean": 738851,
+    "conflictingRows": 8334,
+    "conflictingGroups": 4089
+  },
+  "counts": [
+    72000,
+    10000,
+    10000,
+    20000
+  ],
+  "domains": [
+    54872,
+    7643,
+    7579,
+    15455
+  ],
+  "features": [
+    "URL length",
+    "Host length",
+    "Domain label length",
+    "Subdomain depth",
+    "Host hyphens",
+    "Host digits",
+    "IP address",
+    "Internationalized host",
+    "Host entropy",
+    "Digit fraction in host",
+    "Longest host label",
+    "Host keywords",
+    "URL entropy",
+    "Digit fraction",
+    "Symbol fraction",
+    "Longest digit run",
+    "Path length",
+    "Path segments",
+    "Query length",
+    "Query fields",
+    "Encoded bytes",
+    "At signs",
+    "Extra URL schemes",
+    "Repeated slashes",
+    "Nonstandard port",
+    "Sensitive words",
+    "Hyphens",
+    "Periods",
+    "Equals signs",
+    "Uncommon suffix",
+    "Label entropy",
+    "Label vowel fraction",
+    "Longest consonant run",
+    "Label digit transitions",
+    "Longest repeated run",
+    "Distinct host characters",
+    "Suffix length",
+    "Organization suffix",
+    "Education or government suffix",
+    "Country suffix",
+    "Brand outside its domain",
+    "Short link service",
+    "File extension length",
+    "Server-side file",
+    "Executable or archive suffix",
+    "Path uppercase fraction",
+    "Path entropy",
+    "Longest path segment",
+    "Fragment length",
+    "Decoded sensitive terms in path",
+    "Query entropy",
+    "Long encoded token",
+    "Extra domain in path",
+    "Character repetition in path",
+    "Character pattern logit"
+  ],
+  "overlap": 0,
+  "splitHashes": [
+    "b12eb3abbc8ca073414f08a210085bcff0a2e74d8466e97adf6db3f29b8b43cd",
+    "6ecfd3502d1279556646342a48fca084f0c50ea91be8ce82ea60840f16a20073",
+    "2b44c106e8eb04e99ce74b2fd0aca32c5da3b20efef2bd355520d8896110a716",
+    "c0d7bf869beac3e718281fc523a338195636a6866e61526a63d29da9b399a810"
+  ],
+  "featureHash": "dbd83735166c65542c38d458835e56a484a66980cd0dea76670c952636ac607d",
+  "codeHashes": {
+    "features.py": "dbd83735166c65542c38d458835e56a484a66980cd0dea76670c952636ac607d",
+    "dataset.py": "7058f5b19bf834399d026db8a464f13aa5efb21592e8f7a7828b7676931dbc92",
+    "patterns.py": "479a93b01bc8abcaf156fad480b840eada6c52b767e8e92ae70405d9fac13672",
+    "train.py": "ba4949ed92c8f3fa30d96632c42490d165c75224dcb575931ce230f597eb69f1",
+    "predictor.py": "5c0f1cf7ebb43f560cef6db9da38b6b2b048f06e60a5efc4c4e71441773bb0b7"
+  },
+  "winner": "Random forest",
+  "validation": {
+    "Logistic regression": 0.7966161875647335,
+    "Hist boosting \u00b7 15 leaves": 0.8054699367023239,
+    "Hist boosting \u00b7 39 leaves": 0.8067002895814235,
+    "Random forest": 0.8080447416332843,
+    "Extra trees": 0.7965304272083087
+  },
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "gini",
+    "max_depth": 19,
+    "max_features": "sqrt",
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 4,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 140,
+    "n_jobs": 2,
+    "oob_score": false,
+    "random_state": 2311,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "exportChecks": 20000,
+  "ablation": [
+    [
+      "25 added features",
+      0.730471962880876,
+      [
+        "Label entropy",
+        "Label vowel fraction",
+        "Longest consonant run",
+        "Label digit transitions",
+        "Longest repeated run",
+        "Distinct host characters",
+        "Suffix length",
+        "Organization suffix",
+        "Education or government suffix",
+        "Country suffix",
+        "Brand outside its domain",
+        "Short link service",
+        "File extension length",
+        "Server-side file",
+        "Executable or archive suffix",
+        "Path uppercase fraction",
+        "Path entropy",
+        "Longest path segment",
+        "Fragment length",
+        "Decoded sensitive terms in path",
+        "Query entropy",
+        "Long encoded token",
+        "Extra domain in path",
+        "Character repetition in path",
+        "Character pattern logit"
+      ]
+    ],
+    [
+      "Character pattern model",
+      0.7453430782316403,
+      [
+        "Character pattern logit"
+      ]
+    ],
+    [
+      "Host structure",
+      0.806187500872551,
+      [
+        "Host length",
+        "Domain label length",
+        "Subdomain depth",
+        "Host hyphens",
+        "Host digits",
+        "IP address",
+        "Internationalized host",
+        "Digit fraction in host",
+        "Longest host label",
+        "Uncommon suffix",
+        "Longest repeated run",
+        "Distinct host characters",
+        "Suffix length",
+        "Organization suffix",
+        "Education or government suffix",
+        "Country suffix",
+        "Brand outside its domain",
+        "Short link service"
+      ]
+    ],
+    [
+      "Character distribution",
+      0.8058905774512497,
+      [
+        "Host entropy",
+        "URL entropy",
+        "Digit fraction",
+        "Symbol fraction",
+        "Longest digit run",
+        "Label entropy",
+        "Label vowel fraction",
+        "Longest consonant run",
+        "Label digit transitions",
+        "Path entropy",
+        "Query entropy",
+        "Character repetition in path"
+      ]
+    ],
+    [
+      "Sensitive words",
+      0.807475403284834,
+      [
+        "Host keywords",
+        "Sensitive words",
+        "Decoded sensitive terms in path"
+      ]
+    ],
+    [
+      "Path and query",
+      0.8065884576848136,
+      [
+        "Path length",
+        "Path segments",
+        "Query length",
+        "Query fields",
+        "Encoded bytes",
+        "Extra URL schemes",
+        "Repeated slashes",
+        "Equals signs",
+        "File extension length",
+        "Server-side file",
+        "Executable or archive suffix",
+        "Path uppercase fraction",
+        "Path entropy",
+        "Longest path segment",
+        "Fragment length",
+        "Decoded sensitive terms in path",
+        "Query entropy",
+        "Long encoded token",
+        "Extra domain in path",
+        "Character repetition in path"
+      ]
+    ]
+  ],
+  "bySource": {
+    "uci": {
+      "n": 10000,
+      "metrics": [
+        0.822451906652071,
+        0.8143,
+        0.8131188645033774,
+        0.8905693800000001
+      ],
+      "matrix": [
+        4469,
+        531,
+        1326,
+        3674
+      ]
+    },
+    "kaggle": {
+      "n": 10000,
+      "metrics": [
+        0.8040865384615385,
+        0.8036,
+        0.8035214085634255,
+        0.89254398
+      ],
+      "matrix": [
+        4118,
+        882,
+        1082,
+        3918
+      ]
+    }
+  },
+  "bootstrap": 300,
+  "models": [
+    {
+      "name": "PhishLens",
+      "metrics": [
+        0.8120392667506481,
+        0.8089500000000001,
+        0.808475966045711,
+        0.8927729800000002
+      ],
+      "ci": [
+        [
+          0.8058089242843992,
+          0.8177558219260757
+        ],
+        [
+          0.802748057653012,
+          0.8144793032833428
+        ],
+        [
+          0.8021786311243363,
+          0.8140046329493863
+        ],
+        [
+          0.8869232298168637,
+          0.8975556782468985
+        ]
+      ],
+      "deltaCI": [
+        0.0,
+        0.0
+      ],
+      "brier": 0.13312218679268645,
+      "matrix": [
+        8587,
+        1413,
+        2408,
+        7592
+      ]
+    },
+    {
+      "name": "Logistic regression",
+      "metrics": [
+        0.7992652671265266,
+        0.7981,
+        0.7979032709600833,
+        0.8815124200000001
+      ],
+      "ci": [
+        [
+          0.7927864923546494,
+          0.8052598710806864
+        ],
+        [
+          0.7913597416822912,
+          0.8041051836409463
+        ],
+        [
+          0.791116165180255,
+          0.804117379416153
+        ],
+        [
+          0.8755165126571686,
+          0.8866749000935633
+        ]
+      ],
+      "deltaCI": [
+        0.005900686696536717,
+        0.014228158620185014
+      ],
+      "brier": 0.1398731795383068,
+      "matrix": [
+        8293,
+        1707,
+        2331,
+        7669
+      ]
+    },
+    {
+      "name": "Hist boosting \u00b7 15 leaves",
+      "metrics": [
+        0.8130174495114739,
+        0.80815,
+        0.8074012680962527,
+        0.89336395
+      ],
+      "ci": [
+        [
+          0.8069484773961556,
+          0.8187080258402843
+        ],
+        [
+          0.8020296838723024,
+          0.813702108187529
+        ],
+        [
+          0.8009174328427748,
+          0.8133610459459465
+        ],
+        [
+          0.8875002097653505,
+          0.8982523757110862
+        ]
+      ],
+      "deltaCI": [
+        -0.0018517484202398514,
+        0.0037881284604272306
+      ],
+      "brier": 0.13197915272499125,
+      "matrix": [
+        8705,
+        1295,
+        2542,
+        7458
+      ]
+    },
+    {
+      "name": "Hist boosting \u00b7 39 leaves",
+      "metrics": [
+        0.8154210967331506,
+        0.80985,
+        0.809006649283091,
+        0.895281515
+      ],
+      "ci": [
+        [
+          0.8094148802862232,
+          0.8209497644219905
+        ],
+        [
+          0.8032692290740845,
+          0.8158139910306602
+        ],
+        [
+          0.8023681026336409,
+          0.815525697775032
+        ],
+        [
+          0.889340431584489,
+          0.9005186648626751
+        ]
+      ],
+      "deltaCI": [
+        -0.003968168919422946,
+        0.0024493161438249303
+      ],
+      "brier": 0.13069806792776173,
+      "matrix": [
+        8763,
+        1237,
+        2566,
+        7434
+      ]
+    },
+    {
+      "name": "Extra trees",
+      "metrics": [
+        0.8056155456278531,
+        0.8011999999999999,
+        0.800479329342378,
+        0.884797335
+      ],
+      "ci": [
+        [
+          0.7986574382411604,
+          0.8112934659903042
+        ],
+        [
+          0.794132837580664,
+          0.8070442741345196
+        ],
+        [
+          0.7933962050384314,
+          0.8064869081651334
+        ],
+        [
+          0.8785358258566494,
+          0.8896136216205851
+        ]
+      ],
+      "deltaCI": [
+        0.004190282643065366,
+        0.01180926110582907
+      ],
+      "brier": 0.13720953256060875,
+      "matrix": [
+        8613,
+        1387,
+        2589,
+        7411
+      ]
+    },
+    {
+      "name": "Original \u00b7 refit",
+      "metrics": [
+        0.7302376453398607,
+        0.72685,
+        0.7258415293128588,
+        0.7962627950000001
+      ],
+      "ci": [
+        [
+          0.7217349778921414,
+          0.7381362218319458
+        ],
+        [
+          0.718141192366751,
+          0.7345269784390654
+        ],
+        [
+          0.717254351127021,
+          0.7336156875548926
+        ],
+        [
+          0.7875634455145984,
+          0.8037526269857914
+        ]
+      ],
+      "deltaCI": [
+        0.07614770339147574,
+        0.09014215616121668
+      ],
+      "brier": 0.18217599349560823,
+      "matrix": [
+        7875,
+        2125,
+        3338,
+        6662
+      ]
+    },
+    {
+      "name": "30 features only",
+      "metrics": [
+        0.7360011204196482,
+        0.7317,
+        0.730471962880876,
+        0.80433609
+      ],
+      "ci": [
+        [
+          0.72733953006236,
+          0.7442774304118491
+        ],
+        [
+          0.7231744143455243,
+          0.7402751767973978
+        ],
+        [
+          0.7221140531927185,
+          0.738737608960595
+        ],
+        [
+          0.7958439237646519,
+          0.8113303518817658
+        ]
+      ],
+      "deltaCI": [
+        0.07106398370034364,
+        0.08496421047040396
+      ],
+      "brier": 0.17842345345333432,
+      "matrix": [
+        7992,
+        2008,
+        3358,
+        6642
+      ]
+    },
+    {
+      "name": "Fixed rules",
+      "metrics": [
+        0.65052139129406,
+        0.54575,
+        0.45005112996014873,
+        0.54575
+      ],
+      "ci": [
+        [
+          0.6308649787824219,
+          0.6675919621273477
+        ],
+        [
+          0.5390759968170816,
+          0.5523439396091834
+        ],
+        [
+          0.4398792470956319,
+          0.46072011482190045
+        ],
+        [
+          0.5390759968170817,
+          0.5523439396091834
+        ]
+      ],
+      "deltaCI": [
+        0.34736810415073127,
+        0.3688642744814761
+      ],
+      "brier": 0.45425,
+      "matrix": [
+        9629,
+        371,
+        8714,
+        1286
+      ]
+    },
+    {
+      "name": "Exact blocklist",
+      "metrics": [
+        0.25,
+        0.5,
+        0.3333333333333333,
+        0.5
+      ],
+      "ci": [
+        [
+          0.24520253027699945,
+          0.25535207251200737
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.32904146135625767,
+          0.338057022393434
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "deltaCI": [
+        0.46742792188630466,
+        0.4821597999907647
+      ],
+      "brier": 0.5,
+      "matrix": [
+        10000,
+        0,
+        10000,
+        0
+      ]
+    }
+  ]
+}

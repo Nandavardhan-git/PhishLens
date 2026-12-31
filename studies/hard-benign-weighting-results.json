@@ -1,0 +1,94 @@
+{
+  "method": "Weighted hard-benign within-class training; validation-only selection; frozen test",
+  "definition": "path length>=10 or sensitive terms>=1 or nonempty query",
+  "selection_rule": ">=1pp hard benign FPR reduction; <=1pp recall loss; <=0.5pp macro F1 loss on validation",
+  "split_hashes": [
+    "b12eb3abbc8ca073414f08a210085bcff0a2e74d8466e97adf6db3f29b8b43cd",
+    "6ecfd3502d1279556646342a48fca084f0c50ea91be8ce82ea60840f16a20073",
+    "2b44c106e8eb04e99ce74b2fd0aca32c5da3b20efef2bd355520d8896110a716",
+    "c0d7bf869beac3e718281fc523a338195636a6866e61526a63d29da9b399a810"
+  ],
+  "original_validation": {
+    "matrix": [
+      4244,
+      756,
+      1173,
+      3827
+    ],
+    "macro_f1": 0.8067639838238314,
+    "phishing_recall": 0.7654,
+    "false_positive_rate": 0.1512,
+    "hard_benign_n": 2088,
+    "hard_benign_fpr": 0.1685823754789272,
+    "auc": 0.88843204
+  },
+  "original_test": {
+    "matrix": [
+      8587,
+      1413,
+      2408,
+      7592
+    ],
+    "macro_f1": 0.808475966045711,
+    "phishing_recall": 0.7592,
+    "false_positive_rate": 0.1413,
+    "hard_benign_n": 4186,
+    "hard_benign_fpr": 0.16244624940277114,
+    "auc": 0.8927704799999999
+  },
+  "candidates": [
+    {
+      "weight": 1.5,
+      "validation": {
+        "matrix": [
+          4227,
+          773,
+          1141,
+          3859
+        ],
+        "macro_f1": 0.8083404469669004,
+        "phishing_recall": 0.7718,
+        "false_positive_rate": 0.1546,
+        "hard_benign_n": 2088,
+        "hard_benign_fpr": 0.1489463601532567,
+        "auc": 0.8880558799999998
+      },
+      "eligible": true
+    },
+    {
+      "weight": 2.0,
+      "validation": {
+        "matrix": [
+          4190,
+          810,
+          1118,
+          3882
+        ],
+        "macro_f1": 0.8070169285390894,
+        "phishing_recall": 0.7764,
+        "false_positive_rate": 0.162,
+        "hard_benign_n": 2088,
+        "hard_benign_fpr": 0.13170498084291188,
+        "auc": 0.8865075200000001
+      },
+      "eligible": true
+    }
+  ],
+  "winner": {
+    "weight": 2.0,
+    "test": {
+      "matrix": [
+        8446,
+        1554,
+        2246,
+        7754
+      ],
+      "macro_f1": 0.8097722669671223,
+      "phishing_recall": 0.7754,
+      "false_positive_rate": 0.1554,
+      "hard_benign_n": 4186,
+      "hard_benign_fpr": 0.12565695174390826,
+      "auc": 0.8917199199999999
+    }
+  }
+}
